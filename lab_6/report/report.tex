@@ -1,0 +1,556 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[many]{tcolorbox}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+% --- Page Setup ---
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+}
+
+% --- Custom Colors ---
+\definecolor{primary}{RGB}{18, 52, 86}
+\definecolor{secondary}{RGB}{41, 128, 185}
+\definecolor{accent}{RGB}{231, 76, 60}
+\definecolor{codebg}{RGB}{247, 249, 250}
+\definecolor{codeframe}{RGB}{209, 213, 219}
+\definecolor{codegreen}{RGB}{39, 136, 60}
+\definecolor{codepurple}{RGB}{137, 89, 168}
+\definecolor{codegray}{RGB}{108, 117, 125}
+\definecolor{termbg}{RGB}{0, 0, 0}
+\definecolor{termfg}{RGB}{255, 255, 255}
+\definecolor{termgreen}{RGB}{80, 250, 123}
+\definecolor{termred}{RGB}{255, 85, 85}
+\definecolor{termyellow}{RGB}{241, 250, 140}
+\definecolor{termcyan}{RGB}{139, 233, 253}
+
+% --- Romanian Character Literate for Listings ---
+\lstset{
+    extendedchars=true,
+    literate=%
+        {ă}{{\u{a}}}1
+        {Ă}{{\u{A}}}1
+        {â}{{\^a}}1
+        {Â}{{\^A}}1
+        {î}{{\^\i}}1
+        {Î}{{\^I}}1
+        {ș}{{\c{s}}}1
+        {Ș}{{\c{S}}}1
+        {ț}{{\c{t}}}1
+        {Ț}{{\c{T}}}1
+        {ş}{{\c{s}}}1
+        {Ş}{{\c{S}}}1
+        {ţ}{{\c{t}}}1
+        {Ţ}{{\c{T}}}1
+}
+
+% --- Listings Setup ---
+\lstset{
+    language=[Sharp]C,
+    backgroundcolor=\color{codebg},
+    basicstyle=\small\ttfamily,
+    keywordstyle=\color{secondary}\bfseries,
+    stringstyle=\color{codegreen},
+    commentstyle=\color{codegray}\itshape,
+    numberstyle=\tiny\color{codegray},
+    numbers=left,
+    stepnumber=1,
+    numbersep=10pt,
+    tabsize=4,
+    showspaces=false,
+    showstringspaces=false,
+    breaklines=true,
+    breakatwhitespace=true,
+    frame=single,
+    rulecolor=\color{codeframe},
+    captionpos=b,
+    keepspaces=true
+}
+
+\tcbuselibrary{listings,skins}
+
+% --- Terminal Box Setup ---
+\newtcblisting{terminalwindow}[1][]{%
+    enhanced,
+    colback=black,
+    colframe=black,
+    arc=2.5mm,
+    boxrule=1pt,
+    title={\textcolor{termred}{$\bullet$}\;\textcolor{termyellow}{$\bullet$}\;\textcolor{termgreen}{$\bullet$}\quad \textsf{\bfseries Console Terminal Session}},
+    fonttitle=\small\sffamily\bfseries,
+    coltitle=white,
+    attach boxed title to top left={yshift=-2mm, xshift=4mm},
+    boxed title style={colback=gray!15!black, arc=1.5mm, boxrule=0.5pt},
+    listing only,
+    listing options={
+        backgroundcolor=\color{black},
+        basicstyle=\scriptsize\ttfamily\color{white},
+        frame=none,
+        numbers=none,
+        breaklines=true,
+        tabsize=4,
+        showspaces=false,
+        showstringspaces=false,
+        extendedchars=true,
+        literate=%
+            {ă}{{\u{a}}}1
+            {Ă}{{\u{A}}}1
+            {â}{{\^a}}1
+            {Â}{{\^A}}1
+            {î}{{\^\i}}1
+            {Î}{{\^I}}1
+            {ș}{{\c{s}}}1
+            {Ș}{{\c{S}}}1
+            {ț}{{\c{t}}}1
+            {Ț}{{\c{T}}}1
+            {ş}{{\c{s}}}1
+            {Ş}{{\c{S}}}1
+            {ţ}{{\c{t}}}1
+            {Ţ}{{\c{T}}}1
+    },
+    #1
+}
+
+% --- Hyperlink Setup ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    citecolor=secondary,
+    urlcolor=secondary
+}
+
+% --- Headers & Footers ---
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\fancyhead[L]{\small\textsf{Laboratory Work No. 6 --- Cryptography \& Information Security}}
+\fancyhead[R]{\small\textsf{Vitalie Vasilean}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Macros ---
+\newcommand{\studentgroup}{FAF-241}
+
+\begin{document}
+
+% =========================================================================
+% TITLE PAGE
+% =========================================================================
+\begin{titlepage}
+    \centering
+    {\large \textbf{TECHNICAL UNIVERSITY OF MOLDOVA}}\\[0.2cm]
+    {\large Faculty of Computers, Informatics and Microelectronics}\\[0.2cm]
+    {\large Department of Software Engineering and Automatics}\\[0.8cm]
+
+    \includegraphics[width=3.5cm]{figures/utm_logo.png}\\[1.2cm]
+
+    {\Large \textbf{LABORATORY WORK NO. 6}}\\[0.4cm]
+    {\LARGE \textbf{Cryptographic Hash Functions and Digital Signatures}}\\[0.2cm]
+    {\Large \textbf{RSA ($\ge 3072$-bit) with MD2 \& ElGamal ($2048$-bit) with MD5}}\\[0.4cm]
+    {\large Course: Cryptography and Information Security}\\[2.5cm]
+
+    \begin{minipage}{0.45\textwidth}
+        \flushleft
+        \textbf{Author:}\\
+        Vitalie \textsc{Vasilean}\\
+        Student of group: \studentgroup\\
+        Order number: $k = 26$ ($i = 3$)\\[0.3cm]
+        \textbf{GitHub Repository:}\\
+        \href{https://github.com/Vitalieww/CryptographyAndSecurityCourse/tree/main/lab_6}{\small\ttfamily Vitalieww/.../lab\_6}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \flushright
+        \textbf{Verified by:}\\
+        Lecturer / Supervisor\\
+        Maia Zaica
+    \end{minipage}
+
+    \vfill
+    {\large Chișinău --- 2026}
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+
+% =========================================================================
+% 1. INTRODUCTION AND OBJECTIVES
+% =========================================================================
+\section{Introduction and Laboratory Objectives}
+
+Digital signatures constitute the mathematical cornerstone of modern authentication, message integrity, and non-repudiation. Rather than signing an arbitrarily long plaintext message $m$ directly---which would be computationally prohibitive and vulnerable to algebraic forgery---modern signature schemes follow the \textit{Hash-and-Sign} paradigm. A cryptographic hash function $H$ compresses $m$ into a fixed-length numeric digest $h = H(m)$, which is subsequently transformed using the signer's private key.
+
+\subsection{Assigned Tasks and Hash Selection ($k = 26$)}
+According to the Laboratory Work No. 6 specification, the assigned hash functions are selected via:
+\begin{equation}
+    i = (k \bmod 24) + 1
+\end{equation}
+where $k$ is the student's ordinal index in the group list. For $k = 26$:
+\begin{equation}
+    i = (26 \bmod 24) + 1 = 2 + 1 = 3
+\end{equation}
+Evaluating index $i = 3$ in each task's hash table yields:
+\begin{itemize}
+    \item \textbf{Task 1 (Theoretical Study):} Review cryptographic hash functions and digital signature schemes (RSA and ElGamal) from the ELSE course materials.
+    \item \textbf{Task 2 (RSA Digital Signature):} Generate an RSA key pair with modulus $n$ of \textbf{at least $3072$ bits}, sign the decimal hash digest of the plaintext message $m$ recovered in Laboratory Work No. 2 using \textbf{MD2} (List Item \#3), and validate the signature.
+    \item \textbf{Task 3 (ElGamal Digital Signature):} Using the assigned $2048$-bit prime $p$ and generator $g = 2$, generate keys, sign the decimal hash digest of the same message $m$ using \textbf{MD5} (List Item \#3), and validate the signature.
+    \item \textbf{Verification \& Reproducibility:} Formulate complete Wolfram Mathematica / Wolfram|Alpha workflows and cross-verify all arbitrary-precision computations with an independent C\# (.NET 10.0) and Python implementation.
+\end{itemize}
+
+% =========================================================================
+% 2. THEORETICAL FOUNDATIONS
+% =========================================================================
+\section{Theoretical Foundations}
+
+\subsection{Cryptographic Hash Functions: MD2 and MD5}
+A cryptographic hash function $H : \{0,1\}^* \to \{0,1\}^L$ maps an arbitrary-length input bit string to a fixed-size $L$-bit message digest, satisfying three security properties: \textit{pre-image resistance}, \textit{second pre-image resistance}, and \textit{collision resistance}.
+
+\subsubsection{MD2 (RFC 1319)}
+Designed by Ronald Rivest in 1989 and standardized in RFC 1319, \textbf{MD2} produces a $128$-bit ($16$-byte) digest optimized for $8$-bit processors:
+\begin{enumerate}
+    \item \textbf{PKCS\#5-style Padding:} Let $r = 16 - (|m| \bmod 16)$ ($1 \le r \le 16$). Append $r$ bytes each equal to $r$ so the length becomes a multiple of $16$ bytes.
+    \item \textbf{16-Byte Checksum Appending:} Maintain a $16$-byte checksum array $C$ and byte $L = 0$. For each $16$-byte block, update $C[j] \leftarrow C[j] \oplus S[\text{block}[j] \oplus L]$ and $L \leftarrow C[j]$, where $S$ is a fixed $256$-byte permutation derived from the digits of $\pi$. Append $C$ to the padded message.
+    \item \textbf{48-Byte Compression State:} Initialize $X[0..47] = 0$. For each $16$-byte block $B$, set $X[16..31] = B$ and $X[32..47] = B \oplus X[0..15]$, then perform $18$ rounds over all $48$ bytes using $t \leftarrow X[k] \oplus S[t]$, updating $t \leftarrow (t + j) \bmod 256$ after round $j$.
+    \item \textbf{Output:} Return the first $16$ bytes $X[0..15]$ as the $128$-bit digest.
+\end{enumerate}
+
+\subsubsection{MD5 (RFC 1321)}
+Also designed by Ronald Rivest (1992), \textbf{MD5} processes $512$-bit blocks through four $16$-step compression rounds (64 operations total) operating on four $32$-bit chaining variables $(A, B, C, D)$ to yield a $128$-bit digest. Although both MD2 and MD5 are cryptographically deprecated for collision-resistant production use today, they serve as classical pedagogical examples of $128$-bit digest construction.
+
+\subsection{RSA Digital Signature Scheme}
+The RSA signature scheme leverages the difficulty of factoring a large composite modulus $n = p \cdot q$.
+
+\begin{enumerate}
+    \item \textbf{Key Generation ($|n| \ge 3072$ bits):}
+    \begin{itemize}
+        \item Generate two distinct large primes $p$ and $q$ of $1536$ bits each (with the two highest bits set so that $n = p \cdot q \ge 2^{3071}$ is guaranteed to span $3072$ bits).
+        \item Compute Euler's totient $\varphi(n) = (p - 1)(q - 1)$.
+        \item Choose public exponent $e = 65537$ such that $\gcd(e, \varphi(n)) = 1$.
+        \item Compute private exponent $d \equiv e^{-1} \pmod{\varphi(n)}$ via the Extended Euclidean Algorithm.
+    \end{itemize}
+    \item \textbf{Signing:} Convert $H(m) = \text{MD2}(m)$ to its big-endian unsigned integer $h \in [0, 2^{128}-1]$ and compute:
+    \begin{equation}
+        S \equiv h^d \pmod{n}
+    \end{equation}
+    \item \textbf{Verification:} Using the public key $(e, n)$, compute $h' \equiv S^e \pmod{n}$. Since $S^e \equiv h^{ed} \equiv h^{1 + k\varphi(n)} \equiv h \pmod{n}$ by Euler's theorem, the signature is valid if and only if:
+    \begin{equation}
+        h' \equiv h \pmod{n}
+    \end{equation}
+\end{enumerate}
+
+\subsection{ElGamal Digital Signature Scheme}
+Proposed by Taher ElGamal in 1985, the ElGamal signature scheme relies on the computational intractability of the \textbf{Discrete Logarithm Problem (DLP)} in $\mathbb{Z}_p^*$.
+
+\begin{enumerate}
+    \item \textbf{Domain Parameters \& Key Generation:}
+    \begin{itemize}
+        \item Let $p$ be a large prime ($2048$ bits) and $g = 2$ be a generator of $\mathbb{Z}_p^*$ (or a large prime-order subgroup).
+        \item Select private key $x \in \{2, \dots, p - 2\}$ uniformly at random.
+        \item Compute public key $y \equiv g^x \pmod{p}$.
+    \end{itemize}
+    \item \textbf{Signing:} Convert $H(m) = \text{MD5}(m)$ to its decimal integer $h$:
+    \begin{itemize}
+        \item Choose a fresh secret ephemeral integer $k \in \{2, \dots, p - 2\}$ such that $\gcd(k, p - 1) = 1$.
+        \item Compute $r \equiv g^k \pmod{p}$.
+        \item Compute $s \equiv (h - x \cdot r) \cdot k^{-1} \pmod{p - 1}$ (redrawing $k$ if $s = 0$).
+        \item The signature is the pair $(r, s)$.
+    \end{itemize}
+    \item \textbf{Verification:} Check $0 < r < p$ and $0 < s < p - 1$, then verify:
+    \begin{equation}
+        g^h \equiv y^r \cdot r^s \pmod{p}
+    \end{equation}
+    Correctness follows immediately because $y^r r^s \equiv g^{xr} g^{ks} \equiv g^{xr + (h - xr)} \equiv g^h \pmod{p}$.
+\end{enumerate}
+
+% =========================================================================
+% 3. MESSAGE m AND HASH DIGEST COMPUTATION
+% =========================================================================
+\section{Plaintext Message $m$ and Hash Digests}
+
+The input message $m$ is the full plaintext recovered in Laboratory Work No. 2 (Variant 23), stored verbatim as UTF-8 in \texttt{lab\_6/data/message.txt} ($3,820$ characters; $3,824$ UTF-8 bytes due to the two em-dash characters `\texttt{---}' encoded as \texttt{U+2014}):
+
+\begin{quote}
+\footnotesize
+\textit{``Friedman did some genetics work for him, but, because he was handy with a camera, he helped the cryptologists who were looking for Bacon's cipher signatures in Shakespeare by making photographic enlargements of the Elizabethan printing that figured in the work. [\dots] One key was LAMP. Each agent had his own key, but Friedman had no trouble in solving them. Nor was he stumped by a system usually regarded by amateurs as the ne plus ultra of cryptographic security: a book cipher.''}
+\end{quote}
+
+Table~\ref{tab:digests} summarizes both $128$-bit digests computed for $m$ (and for a minimally tampered variant $m'$ in which \texttt{"Friedman did"} was altered by a single bit of case to \texttt{"Friedman Did"}).
+
+\begin{table}[h!]
+\centering
+\caption{MD2 and MD5 Digests of Original Message $m$ and Tampered Variant $m'$}
+\label{tab:digests}
+\footnotesize
+\begin{tabular}{llcc}
+    \toprule
+    \textbf{Task} & \textbf{Algorithm} & \textbf{Hexadecimal (128-bit)} & \textbf{Decimal Representation ($h$)} \\
+    \midrule
+    Task 2 & \textbf{MD2($m$)} & \texttt{28149a10f6482f9954f4d32c5e9f4499} & \texttt{53276090603517473908959010049983726745} \\
+    Task 2 & MD2($m'$) & \texttt{2fbcb670818cf05e31e7361b8e9f689d} & \texttt{63453567923491610809510929932694284445} \\
+    \midrule
+    Task 3 & \textbf{MD5($m$)} & \texttt{864a6a2b973a4fc16d608ac0c21a4ceb} & \texttt{178502934791742010219668816442838109419} \\
+    Task 3 & MD5($m'$) & \texttt{2274d35ef8f463ca07fbae59b0464f57} & \texttt{45800345405198558103725062911106109271} \\
+    \bottomrule
+\end{tabular}
+\end{table}
+
+To ensure strict correctness of our standalone RFC 1319 MD2 engine, all seven official RFC 1319 test vectors were verified prior to signing:\\
+$\text{MD2}(\text{""}) = \texttt{8350e5a3e24c153df2275c9f80692773}$,\\
+$\text{MD2}(\text{"abc"}) = \texttt{da853b0d3f88d99b30283a69e6ded6bb}$.
+
+% =========================================================================
+% 4. TASK 2: RSA DIGITAL SIGNATURE (>= 3072 BITS) WITH MD2
+% =========================================================================
+\section{Task 2: RSA Digital Signature ($\ge 3072$-bit) with MD2}
+
+\subsection{Wolfram Mathematica / Wolfram|Alpha Procedure}
+In Wolfram Language, the key generation, signing, and validation steps follow the built-in arbitrary-precision primitives specified in the laboratory guide:
+\begin{lstlisting}[language=Mathematica,caption={Task 2 RSA-3072 Digital Signature in Wolfram Language}]
+(* 1. Compute MD2 digest of message m and convert hex to decimal *)
+hMD2Hex = Hash[m, "MD2", "HexString"];
+hMD2    = FromDigits[hMD2Hex, 16];
+(* hMD2 = 53276090603517473908959010049983726745 *)
+
+(* 2. Generate two 1536-bit primes -> n >= 3072 bits *)
+pRSA = RandomPrime[{2^1535 + 2^1534, 2^1536 - 1}];
+qRSA = RandomPrime[{2^1535 + 2^1534, 2^1536 - 1}];
+nRSA = pRSA * qRSA;
+Length[IntegerDigits[nRSA, 2]]    (* Confirms 3072 bits *)
+
+(* 3. Compute totient and public/private exponents *)
+phiRSA = (pRSA - 1) * (qRSA - 1);
+eRSA   = 65537;                   (* GCD[eRSA, phiRSA] == 1 *)
+dRSA   = ModularInverse[eRSA, phiRSA];
+
+(* 4. Sign and verify *)
+S      = PowerMod[hMD2, dRSA, nRSA];
+hPrime = PowerMod[S, eRSA, nRSA];
+hPrime === Mod[hMD2, nRSA]        (* Evaluates to True *)
+\end{lstlisting}
+
+\subsection{Generated Parameters and Verification Results}
+Executing our cryptographically secure generator produced two $1536$-bit probable primes (verified with $40$ Miller-Rabin rounds) yielding an exact $3072$-bit modulus $n = p \cdot q$ ($925$ decimal digits):
+\begin{itemize}
+    \item $p$ ($1536$ bits, $463$ digits):\\
+    \texttt{2158945173455319231236815409\dots 218670184040982206855937}
+    \item $q$ ($1536$ bits, $463$ digits):\\
+    \texttt{1901965088081456800386129363\dots 007437468360467652899033}
+    \item $n = p \cdot q$ ($3072$ bits, $925$ digits):\\
+    \texttt{4106238346993982271746169341\dots 851495570269026237608921}
+    \item $\varphi(n)$ ($3072$ bits, $925$ digits):\\
+    \texttt{4106238346993982271746169341\dots 625387917867576377853952}
+    \item $e = 65537$, satisfying $\gcd(65537, \varphi(n)) = 1$.
+    \item $d = e^{-1} \bmod \varphi(n)$ ($3071$ bits, $925$ digits):\\
+    \texttt{1515192363784663217383121186\dots 868086058528641828976641}
+    \item \textbf{Signature $S = h_{\text{MD2}}^d \bmod n$} ($3069$ bits, $924$ digits):\\
+    \texttt{4018827100995766307211972325\dots 378628638211952894393757}
+    \item \textbf{Recovered digest $h' = S^e \bmod n$}:\\
+    \texttt{53276090603517473908959010049983726745} $= h_{\text{MD2}}$ $\implies$ \textbf{VALID}.
+    \item \textbf{Tampered $m'$ check:} $h_{\text{MD2}}(m') = \texttt{6345356792\dots 94284445} \neq h'$ $\implies$ \textbf{REJECTED}.
+\end{itemize}
+
+% =========================================================================
+% 5. TASK 3: ELGAMAL DIGITAL SIGNATURE (2048-BIT p, g = 2) WITH MD5
+% =========================================================================
+\section{Task 3: ElGamal Digital Signature ($2048$-bit $p$, $g = 2$) with MD5}
+
+\subsection{Assigned Domain Parameters}
+For Task 3 (referenced in Note 2 of the laboratory guide), we use the assigned $2048$-bit prime $p$ ($617$ decimal digits) and generator $g = 2$:
+\begin{tcolorbox}[colback=codebg,colframe=codeframe,arc=1.5mm]
+\scriptsize\ttfamily
+p =\\
+323170060713110073001535134778251633624880571334890751745884\\
+34139269806834136210002792056362640164685458556357935330816928\\
+82902308057347262527355474246124574102620252791657297286270630\\
+03252634282131457669314142236542209411113486299916574782680342\\
+30553086349050635557712219187890332729569696129743856241741236\\
+23722519734640269185579776797682301462539793305801522685873076\\
+11975324364674758554607150438968449403661304976978128542959586\\
+59597567051283852132784468522925504568272879113720098931873959\\
+14337417583782600027803497319855206060753323412260325468408812\\
+0031105907484281003994966956119696956248629032338072839127039
+\end{tcolorbox}
+Primality verification confirms $p$ passes $40$ rounds of Miller-Rabin and\\
+$\text{Length}[\text{IntegerDigits}[p, 2]] = 2048$.
+
+\subsection{Wolfram Mathematica / Wolfram|Alpha Procedure}
+\begin{lstlisting}[language=Mathematica,caption={Task 3 ElGamal-2048 Digital Signature in Wolfram Language}]
+(* 1. Compute MD5 digest of message m and convert hex to decimal *)
+hMD5Hex = Hash[m, "MD5", "HexString"];
+hMD5    = FromDigits[hMD5Hex, 16];
+(* hMD5 = 178502934791742010219668816442838109419 *)
+
+(* 2. Key generation with assigned 2048-bit p and g = 2 *)
+gElGamal = 2;
+xElGamal = RandomInteger[{2, pElGamal - 2}];
+yElGamal = PowerMod[gElGamal, xElGamal, pElGamal];
+
+(* 3. Ephemeral key k coprime to p - 1 and signature (r, s) *)
+While[GCD[kElGamal = RandomInteger[{2, pElGamal - 2}], pElGamal - 1] != 1];
+rElGamal = PowerMod[gElGamal, kElGamal, pElGamal];
+kInv     = ModularInverse[kElGamal, pElGamal - 1];
+sElGamal = Mod[(hMD5 - xElGamal * rElGamal) * kInv, pElGamal - 1];
+
+(* 4. Signature verification *)
+lhs = PowerMod[gElGamal, hMD5, pElGamal];
+rhs = Mod[PowerMod[yElGamal, rElGamal, pElGamal] * PowerMod[rElGamal, sElGamal, pElGamal], pElGamal];
+(0 < rElGamal < pElGamal) && (0 < sElGamal < pElGamal - 1) && (lhs === rhs)
+\end{lstlisting}
+
+\subsection{Generated Parameters and Verification Results}
+\begin{itemize}
+    \item \textbf{Private Key $x$} ($2048$ bits, $617$ digits):\\
+    \texttt{1705091476967426280659160697\dots 990885225327415838427571}
+    \item \textbf{Public Key $y = 2^x \bmod p$} ($2048$ bits, $617$ digits):\\
+    \texttt{2270172164814546511751029661\dots 967473230862720208532670}
+    \item \textbf{Ephemeral Key $k$} ($2048$ bits, $\gcd(k, p-1)=1$):\\
+    \texttt{2762900258829717521073825139\dots 338725038012600406844149}
+    \item \textbf{Signature Component $r = 2^k \bmod p$} ($2048$ bits):\\
+    \texttt{2936265209581506125959942288\dots 881168303744693256473764}
+    \item \textbf{Signature Component $s$} ($2048$ bits):\\
+    \texttt{2010775202087767130056724373\dots 171035397920460337695333}
+    \item \textbf{Verification LHS ($2^{h_{\text{MD5}}} \bmod p$)} ($2048$ bits):\\
+    \texttt{2341405112328530583583454020\dots 143205128949678884500616}
+    \item \textbf{Verification RHS ($y^r r^s \bmod p$)} ($2048$ bits):\\
+    \texttt{2341405112328530583583454020\dots 143205128949678884500616}
+    \item Since $\text{LHS} = \text{RHS}$, $0 < r < p$, and $0 < s < p - 1$, the ElGamal signature is \textbf{VALID}.
+    \item \textbf{Tampered $m'$ check:} $\text{LHS}' = 2^{h_{\text{MD5}}(m')} \bmod p = \texttt{734384014917\dots 901049199} \neq \text{RHS}$ $\implies$ \textbf{REJECTED}.
+\end{itemize}
+
+% =========================================================================
+% 6. C# IMPLEMENTATION AND CROSS-VERIFICATION
+% =========================================================================
+\section{Software Implementation and Cross-Verification}
+
+To automate arbitrary-precision generation, test-vector validation, and reproducible Wolfram script export, a modular C\# (.NET 10.0) console suite was implemented in \texttt{lab\_6/HashAndDigitalSignatures/} alongside an independent Python cross-verification script (\texttt{lab\_6/scripts/verify\_cross\_check.py}).
+
+\begin{figure}[h!]
+\centering
+\begin{tcolorbox}[colback=white,colframe=primary,arc=2mm,title=\textbf{Lab 6 Project Workspace Layout}]
+\footnotesize
+\begin{verbatim}
+lab_6/
+|-- HashAndDigitalSignatures/         (C# .NET 10.0 Console Application)
+|   |-- Models/CryptoModels.cs        (Digest, RSA & ElGamal result records)
+|   |-- Services/
+|   |   |-- MathUtils.cs              (CSPRNG, Miller-Rabin, ExtGCD, ModInv)
+|   |   |-- Md2Hasher.cs              (RFC 1319 MD2 engine + test vectors)
+|   |   |-- Md5Hasher.cs              (MD5 digest + BigInteger conversion)
+|   |   |-- RsaSignatureService.cs    (3072-bit RSA sign/verify + tamper)
+|   |   |-- ElGamalSignatureService.cs(2048-bit ElGamal sign/verify + tamper)
+|   |   |-- ArtifactExporter.cs       (JSON & Wolfram .wl generator)
+|   |-- UI/                           (Interactive console menu & formatter)
+|-- data/message.txt                  (Lab 2 Variant 23 recovered plaintext)
+|-- output/                           (lab6_results.json & console log)
+|-- scripts/verify_cross_check.py     (Independent Python verifier)
+|-- wolfram/                          (lab6_solution.wl & WA query guide)
+\end{verbatim}
+\end{tcolorbox}
+\caption{Modular organization of the Lab 6 implementation.}
+\label{fig:lab6_layout}
+\end{figure}
+
+\subsection{Recorded Terminal Execution and Cross-Check}
+Running the compiled .NET 10.0 application (\texttt{--run-all}) and verifying the exported \texttt{lab6\_results.json} independently with Python (\texttt{verify\_cross\_check.py}) and OpenSSL (\texttt{openssl dgst -md5}) produced complete agreement across all three toolchains:
+
+\begin{terminalwindow}
+==============================================================================
+  MD2 (RFC 1319) SELF-VERIFICATION
+==============================================================================
+  [PASS] ""                 -> 8350e5a3e24c153df2275c9f80692773
+  [PASS] "a"                -> 32ec01ec4a6dac72c0ab96fb34c0b5d1
+  [PASS] "abc"              -> da853b0d3f88d99b30283a69e6ded6bb
+  [PASS] "message digest"   -> ab4f496bfb2a530b219ff33031fe06b0
+  [PASS] "a..z"             -> 4e8ddff3650292ab5a4108c3aa47940b
+  [PASS] "A..Z a..z 0..9"   -> da33def2a42df13975352846c30338cd
+  [PASS] "1234567890" x8    -> d5976f79d83d3a0dc9806c3c66f3efd8
+Overall RFC 1319 Status: ALL 7 VECTORS PASSED
+
+==============================================================================
+  TASK 2: RSA DIGITAL SIGNATURE (>= 3072-BIT) WITH MD2
+==============================================================================
+  p        = 2158945173455319231236815409 ... 218670184040982206855937 (1536 bits)
+  q        = 1901965088081456800386129363 ... 007437468360467652899033 (1536 bits)
+  n = p*q  = 4106238346993982271746169341 ... 851495570269026237608921 (3072 bits)
+  Signature S = h^d mod n       : 4018827100995766307211972325 ... 378628638211952894393757
+  Recovered h' = S^e mod n      : 53276090603517473908959010049983726745
+  => RSA Signature Verification (Original m): VALID (MATCH)
+  => RSA Signature Verification (Tampered m'): INVALID (REJECTED)
+
+==============================================================================
+  TASK 3: ELGAMAL DIGITAL SIGNATURE (2048-BIT p, g = 2) WITH MD5
+==============================================================================
+  p (2048-bit) = 3231700607131100730015351347 ... 248629032338072839127039 (2048 bits)
+  LHS = g^h mod p         : 2341405112328530583583454020 ... 143205128949678884500616
+  RHS = (y^r * r^s) mod p : 2341405112328530583583454020 ... 143205128949678884500616
+  => ElGamal Signature Verification (Original m): VALID (MATCH)
+  => ElGamal Signature Verification (Tampered m'): INVALID (REJECTED)
+
+PS> python lab_6\scripts\verify_cross_check.py
+[CROSS-CHECK PASSED] Independent Python verification matches C# results 100%!
+\end{terminalwindow}
+
+% =========================================================================
+% 7. CONCLUSIONS
+% =========================================================================
+\section{Conclusions}
+
+This laboratory work successfully designed, executed, and cross-verified two asymmetric digital signature pipelines over the decrypted plaintext message $m$ obtained in Laboratory Work No. 2:
+\begin{enumerate}
+    \item \textbf{Deterministic Hash Selection:} Using student order $k = 26$, the formula $i = (26 \bmod 24) + 1 = 3$ uniquely selected \textbf{MD2} for Task 2 and \textbf{MD5} for Task 3. Both $128$-bit digests were converted to exact big-endian decimal integers ($h_{\text{MD2}}$ and $h_{\text{MD5}}$).
+    \item \textbf{RSA-3072 Digital Signature (Task 2):} Generating two $1536$-bit primes with fixed high bits guaranteed a $3072$-bit modulus $n$. Signing $h_{\text{MD2}}$ with private exponent $d$ and verifying $S^e \bmod n \equiv h_{\text{MD2}}$ confirmed exact signature validity while immediately rejecting a single-character modification $m'$.
+    \item \textbf{ElGamal-2048 Digital Signature (Task 3):} Using the assigned $2048$-bit prime $p$ and generator $g = 2$, an ephemeral key $k$ coprime to $p - 1$ produced a valid signature $(r, s)$ satisfying $2^{h_{\text{MD5}}} \equiv y^r r^s \pmod{p}$, and failed verification under tampering.
+    \item \textbf{Multi-Toolchain Verification:} Complete Wolfram Language scripts\\ (\texttt{lab6\_solution.wl}), Wolfram|Alpha queries, a C\# (.NET 10.0) console suite, OpenSSL digest verification, and an independent Python verifier all produced identical results.
+\end{enumerate}
+
+% =========================================================================
+% REFERENCES
+% =========================================================================
+\begin{thebibliography}{9}
+\bibitem{rfc1319}
+B. Kaliski,
+\textit{The MD2 Message-Digest Algorithm},
+RFC 1319, IETF, April 1992.
+
+\bibitem{rfc1321}
+R. Rivest,
+\textit{The MD5 Message-Digest Algorithm},
+RFC 1321, IETF, April 1992.
+
+\bibitem{elgamal1985}
+T. ElGamal,
+\textit{A Public Key Cryptosystem and a Signature Scheme Based on Discrete Logarithms},
+IEEE Transactions on Information Theory, vol. 31, no. 4, pp. 469--472, 1985.
+
+\bibitem{rfc8017}
+K. Moriarty, B. Kaliski, J. Jonsson, A. Rusch,
+\textit{PKCS \#1: RSA Cryptography Specifications Version 2.2},
+RFC 8017, IETF, November 2016.
+
+\bibitem{wolfram}
+Wolfram Research,
+\textit{Wolfram Language Documentation: Hash, RandomPrime, PowerMod, ModularInverse},
+\url{https://reference.wolfram.com/language/}, 2026.
+\end{thebibliography}
+
+\end{document}
